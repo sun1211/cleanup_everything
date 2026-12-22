@@ -1,0 +1,17 @@
+#!/bin/sh
+# Launcher for macOS and Linux: finds Python 3.11+ and runs clean_dump.
+here=$(cd "$(dirname "$0")" && pwd -P)
+for py in python3.14 python3.13 python3.12 python3.11 python3 python; do
+    command -v "$py" > /dev/null 2>&1 || continue
+    # /usr/bin/python3 on a Mac without developer tools opens an install dialog
+    if [ "$(command -v "$py")" = /usr/bin/python3 ] && [ "$(uname -s)" = Darwin ] &&
+        ! /usr/bin/xcode-select -p > /dev/null 2>&1; then
+        continue
+    fi
+    if "$py" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 11) else 1)' 2> /dev/null ||
+        "$py" -c 'import tomli' 2> /dev/null; then
+        exec "$py" -s -c 'import sys; sys.path.insert(0, sys.argv.pop(1)); from cleandump.cli import main; sys.exit(main())' "$here" "$@"
+    fi
+done
+echo "clean_dump needs Python 3.11 or newer." >&2
+exit 2

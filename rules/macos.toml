@@ -1,0 +1,220 @@
+# macOS rules (Mole lib/clean/{user,dev,app_caches}.sh).
+schema = 1
+platforms = ["macos"]
+
+[protect]
+trees = ["~/Library/Keychains", "~/Library/Mobile Documents", "~/Library/CloudStorage",
+         "~/Library/Group Containers", "~/Library/Containers", "~/Library/Mail", "~/Library/Messages",
+         "~/Library/Photos"]
+exact = ["~/Library", "~/Library/Caches", "~/Library/Logs", "~/Library/Application Support",
+         "~/Library/Preferences", "~/Library/Developer", "~/Library/Saved Application State",
+         "~/.Trash", "~/Applications"]
+keywords = ["systemsettings", "systempreferences", "controlcenter", "com.apple.settings",
+            "com.apple.notes", "inputmethod", "littlesnitch", "little snitch"]
+
+# ---------------------------------------------------------------- SAFE ----
+
+[[rule]]
+id = "mac.user-caches"
+tier = "safe"
+category = "User app caches"
+root = "~/Library/Caches"
+select = "children"
+owner_from_name = true
+lock_mirror = "~/Library/Application Support/{name}"
+note = "Apple: apps must survive a removed cache folder; it is rebuilt on next launch."
+# K3: folders here that are NOT caches (tools run from them, models, completion
+# data) or that another rule handles.
+exclude = ["Google", "Homebrew", "mbx", "typescript", "deno", "kitty", "com.apple.FontRegistry*",
+           "com.apple.Spotlight*", "com.apple.spotlight*", "CloudKit*", "com.apple.finder",
+           "pypoetry", "pdm", "pnpm", "org.R-project.R", "llama.cpp", "Buzz", "ms-playwright*",
+           "camoufox*", "Cypress*", "puppeteer", "JetBrains*", "com.jetbrains.toolbox*", "tealdeer",
+           "tlrc", "com.nssurge.surge-mac*", "docker-secrets-engine", "cua-driver", "com.ardia.browser",
+           "clean_dump"]
+
+[[rule]]
+id = "mac.user-logs"
+tier = "safe"
+category = "Logs and crash reports"
+label = "User logs (older than 7 days)"
+root = "~/Library/Logs"
+select = "files"
+min_age_days = 7
+
+[[rule]]
+id = "mac.saved-state"
+tier = "safe"
+category = "Saved app state"
+root = "~/Library/Saved Application State"
+include = ["*.savedState"]
+min_age_days = 30
+owner_from_name = true
+owner_name_strip = ".savedState"
+note = "Only the window layout an app restores on launch."
+
+[[rule]]
+id = "mac.xcode-derived-data"
+tier = "safe"
+category = "Xcode"
+label = "Xcode DerivedData"
+root = "~/Library/Developer/Xcode/DerivedData"
+owners = ["bundle:com.apple.dt.Xcode", "xcodebuild"]
+
+[[rule]]
+id = "mac.simulator-caches"
+tier = "safe"
+category = "Xcode"
+label = "Simulator caches"
+root = "~/Library/Developer/CoreSimulator/Caches"
+owners = ["bundle:com.apple.iphonesimulator"]
+
+[[rule]]
+id = "mac.unavailable-simulators"
+tier = "safe"
+category = "Xcode"
+label = "Unavailable simulators"
+provider = "mac-unavailable-simulators"
+requires = ["xcrun"]
+requires_ok = ["/usr/bin/xcode-select", "-p"]
+owners = ["bundle:com.apple.iphonesimulator"]
+note = "Simulators for runtimes Xcode no longer has; removed with `xcrun simctl delete`."
+
+[[rule]]
+id = "mac.chromium-{key}"
+tier = "safe"
+category = "Browser caches"
+label = "{app} caches"
+root = "~/Library/Application Support/{dir}"
+select = "glob"
+patterns = ["*/Code Cache", "*/GPUCache", "*/DawnCache", "*/DawnGraphiteCache", "*/DawnWebGPUCache",
+            "*/GrShaderCache", "*/GraphiteDawnCache", "*/Service Worker/CacheStorage",
+            "ShaderCache", "GrShaderCache", "GraphiteDawnCache", "component_crx_cache",
+            "extensions_crx_cache", "Crashpad/completed"]
+type = "dir"
+owners = ["bundle:{bundle}", "lock:~/Library/Application Support/{dir}"]
+matrix = [
+  { key = "chrome", app = "Chrome", dir = "Google/Chrome", bundle = "com.google.Chrome" },
+  { key = "edge", app = "Edge", dir = "Microsoft Edge", bundle = "com.microsoft.edgemac" },
+  { key = "brave", app = "Brave", dir = "BraveSoftware/Brave-Browser", bundle = "com.brave.Browser" },
+  { key = "arc", app = "Arc", dir = "Arc/User Data", bundle = "company.thebrowser.Browser" },
+  { key = "vivaldi", app = "Vivaldi", dir = "Vivaldi", bundle = "com.vivaldi.Vivaldi" },
+  { key = "chromium", app = "Chromium", dir = "Chromium", bundle = "org.chromium.Chromium" },
+]
+
+[[rule]]
+id = "mac.chrome-http-cache"
+tier = "safe"
+category = "Browser caches"
+label = "Chrome caches"
+root = "~/Library/Caches/Google/Chrome"
+select = "glob"
+patterns = ["*/Cache", "*/Code Cache"]
+type = "dir"
+owners = ["bundle:com.google.Chrome", "lock:~/Library/Application Support/Google/Chrome"]
+
+[[rule]]
+id = "mac.electron-{key}"
+tier = "safe"
+category = "App caches"
+label = "{app} caches"
+root = "~/Library/Application Support/{dir}"
+select = "glob"
+patterns = ["Cache", "Code Cache", "GPUCache", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache",
+            "CachedData", "CachedExtensionVSIXs", "logs", "Crashpad/completed"]
+type = "dir"
+owners = ["bundle:{bundle}", "lock:~/Library/Application Support/{dir}"]
+matrix = [
+  { key = "vscode", app = "VS Code", dir = "Code", bundle = "com.microsoft.VSCode" },
+  { key = "vscode-insiders", app = "VS Code Insiders", dir = "Code - Insiders", bundle = "com.microsoft.VSCodeInsiders" },
+  { key = "cursor", app = "Cursor", dir = "Cursor", bundle = "com.todesktop.230313mzl4w4u92" },
+  { key = "slack", app = "Slack", dir = "Slack", bundle = "com.tinyspeck.slackmacgap" },
+  { key = "discord", app = "Discord", dir = "discord", bundle = "com.hnc.Discord" },
+  { key = "teams", app = "Microsoft Teams", dir = "Microsoft/Teams", bundle = "com.microsoft.teams" },
+]
+
+[[rule]]
+id = "mac.dot-cache-tools"
+tier = "safe"
+category = "Developer caches"
+label = "Tool caches in ~/.cache"
+root = ["~/.cache/prisma", "~/.cache/ruff", "~/.cache/mypy", "~/.cache/electron", "~/.cache/node-gyp",
+        "~/.cache/vite", "~/.cache/webpack", "~/.cache/eslint", "~/.cache/prettier", "~/.cache/bazel",
+        "~/.cache/zig", "~/.cache/terraform", "~/.cache/pre-commit", "~/.cache/curl", "~/.cache/wget",
+        "~/.cache/swift-package-manager", "~/.cache/opencode"]
+owners = ["prisma", "ruff", "mypy", "dmypy", "bazel", "zig", "terraform", "pre-commit", "opencode"]
+
+[[rule]]
+id = "mac.homebrew"
+tier = "safe"
+category = "Package managers"
+label = "Homebrew downloads"
+root = "~/Library/Caches/Homebrew/downloads"
+select = "self"
+action = "command"
+command = ["brew", "cleanup", "--prune=all"]
+requires = ["brew"]
+owners = ["brew"]
+note = "Runs `brew cleanup --prune=all`: old downloads and old versions."
+
+[[rule]]
+id = "mac.trash"
+tier = "safe"
+category = "Trash"
+root = "~/.Trash"
+note = "The terminal needs Full Disk Access to read the Trash."
+
+# -------------------------------------------------------------- REVIEW ----
+
+[[rule]]
+id = "mac.review-{key}"
+tier = "review"
+category = "Apple and Android data"
+label = "{label}"
+root = "{path}"
+select = "self"
+min_size_mb = 200
+note = "{note}"
+matrix = [
+  { key = "ios-backups", label = "iOS device backups", path = "~/Library/Application Support/MobileSync/Backup", note = "Your only copy if the device is gone." },
+  { key = "xcode-archives", label = "Xcode archives", path = "~/Library/Developer/Xcode/Archives", note = "Needed to symbolicate crashes of shipped builds." },
+  { key = "ios-device-support", label = "iOS DeviceSupport", path = "~/Library/Developer/Xcode/iOS DeviceSupport", note = "Xcode copies it again when a device connects." },
+  { key = "watchos-device-support", label = "watchOS DeviceSupport", path = "~/Library/Developer/Xcode/watchOS DeviceSupport", note = "Xcode copies it again when a device connects." },
+  { key = "android-system-images", label = "Android system images", path = "~/Library/Android/sdk/system-images", note = "Prefer the SDK Manager." },
+  { key = "jetbrains-caches", label = "JetBrains caches", path = "~/Library/Caches/JetBrains", note = "IDEs re-index without them." },
+  { key = "playwright", label = "Playwright browsers", path = "~/Library/Caches/ms-playwright", note = "`npx playwright install` restores them." },
+]
+
+[[rule]]
+id = "mac.review-pnpm-store"
+tier = "review"
+category = "Developer stores"
+label = "pnpm store"
+root = "~/Library/pnpm/store"
+select = "self"
+min_size_mb = 200
+action = "command"
+command = ["pnpm", "store", "prune"]
+requires = ["pnpm"]
+note = "Runs `pnpm store prune`: removes packages no project uses."
+
+[[rule]]
+id = "mac.review-simulator-devices"
+tier = "review"
+category = "Apple and Android data"
+label = "Simulator devices"
+root = "~/Library/Developer/CoreSimulator/Devices"
+select = "self"
+min_size_mb = 200
+deletable = false
+note = "Use `xcrun simctl delete <device>`; removing folders breaks simctl."
+
+[[rule]]
+id = "mac.review-old-installers"
+tier = "review"
+category = "Old installers in Downloads"
+root = "~/Downloads"
+select = "files"
+include = ["*.dmg", "*.pkg", "*.iso", "*.xip", "*.zip", "*.ipsw"]
+max_depth = 2
+min_age_days = 30
+min_size_mb = 50

@@ -1,0 +1,313 @@
+# Rules for every platform. Paths use "/" everywhere; "~" is the home folder.
+# Format reference: README.md section 6.
+schema = 1
+platforms = ["*"]
+
+[protect]
+# Never delete these, or anything below them.
+trees = [
+  # credentials and keys
+  "~/.ssh", "~/.gnupg", "~/.aws", "~/.kube/config", "~/.docker/config.json", "~/.docker/contexts",
+  "~/.netrc", "~/.git-credentials", "~/.azure/msal_token_cache.json", "~/.config/gh",
+  # AI tool data: transcripts, plans, settings
+  "~/.claude/projects", "~/.claude/file-history", "~/.claude/history.jsonl", "~/.claude/plans",
+  "~/.claude/tasks", "~/.claude/todos", "~/.claude/plugins", "~/.claude/skills", "~/.claude/agents",
+  "~/.claude/commands", "~/.claude/settings.json", "~/.claude/CLAUDE.md", "~/.claude.json",
+  "~/.codex/sessions", "~/.codex/archived_sessions", "~/.codex/memories", "~/.codex/auth.json",
+  "~/.codex/history.jsonl", "~/.codex/config.toml", "~/.gemini", "~/.grok/sessions",
+  # model stores: user-chosen downloads, not caches
+  "~/.ollama", "~/.cache/huggingface", "~/.cache/lm-studio", "~/.lmstudio", "~/.cache/torch",
+  "~/.cache/whisper",
+]
+# Never delete these exact folders (their children may still be rule targets).
+exact = [
+  "~/Desktop", "~/Documents", "~/Downloads", "~/Pictures", "~/Music", "~/Movies", "~/Videos",
+  "~/Public", "~/.cache", "~/.config", "~/.local", "~/.local/share", "~/.claude", "~/.codex",
+  "~/.android", "~/.gradle", "~/.npm", "~/.docker", "~/.kube", "~/.azure", "~/.expo",
+]
+# Never delete a path that contains these components.
+segments = [".git", ".svn", ".hg"]
+# Never delete a path whose text contains these words.
+keywords = ["1password", "bitwarden", "keepass", "lastpass", "dashlane", "keychain",
+            "wireguard", "tailscale", "openvpn"]
+
+[protect.rules_only]
+# Browser and Electron profile data: sign-ins, site data, open tabs, extensions.
+# Not applied to project artifacts, where a package may be named "cookies".
+segments = ["Login Data", "Cookies", "Web Data", "Local Storage", "Session Storage", "IndexedDB",
+            "Sessions", "Local Extension Settings", "Sync Extension Settings",
+            "Managed Extension Settings", "Extension State", "Extension Rules", "Extension Scripts",
+            "Service Worker/ScriptCache", "Service Worker/Database"]
+
+# ---------------------------------------------------------------- SAFE ----
+
+[[rule]]
+id = "common.android-build-cache"
+tier = "safe"
+category = "Developer caches"
+label = "Android build cache"
+root = ["~/.android/build-cache", "~/.android/cache"]
+owners = ["studio", "studio64", "cmd:GradleDaemon"]
+
+[[rule]]
+id = "common.bun-install-cache"
+tier = "safe"
+category = "Developer caches"
+label = "Bun install cache"
+root = "~/.bun/install/cache"
+owners = ["bun", "bunx"]
+
+[[rule]]
+id = "common.expo-caches"
+tier = "safe"
+category = "Developer caches"
+label = "Expo caches"
+root = ["~/.expo/android-apk-cache", "~/.expo/ios-simulator-app-cache", "~/.expo/native-modules-cache",
+        "~/.expo/schema-cache", "~/.expo/template-cache", "~/.expo/versions-cache"]
+
+[[rule]]
+id = "common.docker-buildx-cache"
+tier = "safe"
+category = "Developer caches"
+label = "Docker Buildx cache"
+root = "~/.docker/buildx/cache"
+owners = ["docker", "docker-buildx", "buildkitd", "com.docker.backend"]
+
+[[rule]]
+id = "common.kubectl-cache"
+tier = "safe"
+category = "Developer caches"
+label = "kubectl cache"
+root = ["~/.kube/cache/discovery", "~/.kube/cache/http"]
+owners = ["kubectl", "k9s"]
+
+[[rule]]
+id = "common.azure-cli-logs"
+tier = "safe"
+category = "Developer caches"
+label = "Azure CLI logs"
+root = "~/.azure/logs"
+owners = ["az", "cmd:azure[.]cli"]
+
+[[rule]]
+id = "common.small-tool-caches"
+tier = "safe"
+category = "Developer caches"
+label = "Hex / opam / SonarQube / act / CircleCI caches"
+root = ["~/.hex/cache", "~/.opam/download-cache", "~/.sonar/cache", "~/.github/cache", "~/.circleci/cache"]
+owners = ["mix", "opam", "sonar-scanner", "act", "circleci"]
+
+[[rule]]
+id = "common.editor-obsolete-extensions-{key}"
+tier = "safe"
+category = "Editor leftovers"
+label = "Obsolete {app} extensions"
+root = "~/{dir}/extensions"
+select = "vscode-obsolete"
+owners = ["{proc}"]
+matrix = [
+  { key = "vscode", app = "VS Code", dir = ".vscode", proc = "code" },
+  { key = "vscode-insiders", app = "VS Code Insiders", dir = ".vscode-insiders", proc = "code-insiders" },
+  { key = "vscodium", app = "VSCodium", dir = ".vscode-oss", proc = "codium" },
+  { key = "cursor", app = "Cursor", dir = ".cursor", proc = "cursor" },
+]
+
+# ------------------------------------------------------------- PROJECT ----
+
+[[rule]]
+id = "common.project-artifacts"
+tier = "project"
+category = "Project artifacts"
+provider = "projects"
+note = "Rebuilt by the project's install or build command."
+
+[projects]
+roots = ["~/www", "~/dev", "~/Projects", "~/projects", "~/GitHub", "~/Code", "~/code", "~/Workspace",
+         "~/Repos", "~/Development", "~/Developer", "~/source/repos", "~/src",
+         "~/.codex/worktrees", "~/.claude/worktrees", "~/.t3/worktrees"]
+max_depth = 6
+min_age_days = 7
+prune = [".git", ".hg", ".svn", "Library", ".Trash", "Applications", "AppData", "$Recycle.Bin"]
+cloud_markers = ["Library/Mobile Documents", "Library/CloudStorage", "OneDrive*", "Dropbox",
+                 "Google Drive", "iCloudDrive"]
+indicators = ["package.json", "Cargo.toml", "go.mod", "pyproject.toml", "requirements.txt", "setup.py",
+              "setup.cfg", "pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle",
+              "settings.gradle.kts", "terragrunt.hcl", "Gemfile", "composer.json", "pubspec.yaml",
+              "Package.swift", "Podfile", "Makefile", "CMakeLists.txt", "build.zig", "build.zig.zon",
+              "angular.json", "*.csproj", "*.fsproj", "*.sln", "*.xcodeproj", "*.xcworkspace", ".git"]
+
+[[projects.target]]
+name = "node_modules"
+sibling_any = ["package.json"]
+# npm stamps package files with a 1985 date: judge age by the install records.
+age_from = [".", ".package-lock.json", ".modules.yaml", ".yarn-state.yml", ".yarn-integrity",
+            "../package-lock.json", "../pnpm-lock.yaml", "../yarn.lock", "../bun.lockb", "../bun.lock"]
+note = "Restore with npm/pnpm/yarn/bun install."
+
+[[projects.target]]
+name = "Pods"
+sibling_any = ["Podfile"]
+
+[[projects.target]]
+name = "venv"
+inside_any = ["pyvenv.cfg"]
+
+[[projects.target]]
+name = ".venv"
+inside_any = ["pyvenv.cfg"]
+
+[[projects.target]]
+name = "target"     # Rust, Maven
+
+[[projects.target]]
+name = "build"
+
+[[projects.target]]
+name = "dist"
+
+[[projects.target]]
+name = "obj"
+
+[[projects.target]]
+name = "coverage"
+
+[[projects.target]]
+name = "DerivedData"
+
+[[projects.target]]
+name = ".gradle"
+
+[[projects.target]]
+name = ".build"     # Swift Package Manager
+sibling_any = ["Package.swift"]
+
+[[projects.target]]
+name = ".output"
+sibling_any = ["nuxt.config.ts", "nuxt.config.js", "package.json"]
+
+[[projects.target]]
+name = ".cxx"
+
+[[projects.target]]
+name = ".expo"
+sibling_any = ["package.json", "app.json"]
+
+[[projects.target]]
+name = "zig-out"
+
+[[projects.target]]
+name = "__pycache__"
+self_evident = true
+
+[[projects.target]]
+name = ".pytest_cache"
+self_evident = true
+
+[[projects.target]]
+name = ".mypy_cache"
+self_evident = true
+
+[[projects.target]]
+name = ".ruff_cache"
+self_evident = true
+
+[[projects.target]]
+name = ".tox"
+self_evident = true
+
+[[projects.target]]
+name = ".nox"
+self_evident = true
+
+[[projects.target]]
+name = ".next"
+self_evident = true
+
+[[projects.target]]
+name = ".nuxt"
+self_evident = true
+
+[[projects.target]]
+name = ".svelte-kit"
+self_evident = true
+
+[[projects.target]]
+name = ".angular"
+self_evident = true
+
+[[projects.target]]
+name = ".astro"
+self_evident = true
+
+[[projects.target]]
+name = ".turbo"
+self_evident = true
+
+[[projects.target]]
+name = ".parcel-cache"
+self_evident = true
+
+[[projects.target]]
+name = ".dart_tool"
+self_evident = true
+
+[[projects.target]]
+name = ".zig-cache"
+self_evident = true
+
+[[projects.target]]
+name = ".terragrunt-cache"
+self_evident = true
+
+# -------------------------------------------------------------- REVIEW ----
+
+[[rule]]
+id = "common.review-{key}"
+tier = "review"
+category = "Developer stores"
+label = "{label}"
+root = "{path}"
+select = "self"
+min_size_mb = 200
+note = "{note}"
+matrix = [
+  { key = "gradle-caches", label = "Gradle caches", path = "~/.gradle/caches", note = "Gradle downloads it again on the next build." },
+  { key = "maven-repo", label = "Maven repository", path = "~/.m2/repository", note = "Maven downloads it again on the next build." },
+  { key = "cargo-registry", label = "Cargo registry", path = "~/.cargo/registry", note = "cargo downloads crates again on the next build." },
+  { key = "rustup-toolchains", label = "Rust toolchains", path = "~/.rustup/toolchains", note = "Prefer `rustup toolchain uninstall <name>`." },
+  { key = "pub-cache", label = "Dart pub cache", path = "~/.pub-cache", note = "`flutter pub get` restores it." },
+  { key = "nuget-packages", label = "NuGet packages", path = "~/.nuget/packages", note = "Restored on the next `dotnet restore`." },
+  { key = "android-avd", label = "Android emulators", path = "~/.android/avd", note = "Emulator disks: their data is lost." },
+  { key = "conda-pkgs", label = "Conda packages", path = "~/.conda/pkgs", note = "Prefer `conda clean --all`." },
+  { key = "miniconda-pkgs", label = "Conda packages", path = "~/miniconda3/pkgs", note = "Prefer `conda clean --all`." },
+  { key = "anaconda-pkgs", label = "Conda packages", path = "~/anaconda3/pkgs", note = "Prefer `conda clean --all`." },
+]
+
+[[rule]]
+id = "common.review-go-modules"
+tier = "review"
+category = "Developer stores"
+label = "Go module cache"
+root = "~/go/pkg/mod"
+select = "self"
+min_size_mb = 200
+action = "command"
+command = ["go", "clean", "-modcache"]
+requires = ["go"]
+note = "Go makes these files read-only, so `go clean -modcache` removes them."
+
+[[rule]]
+id = "common.review-models-{key}"
+tier = "review"
+category = "AI models"
+label = "{label}"
+root = "{path}"
+select = "self"
+min_size_mb = 200
+deletable = false
+note = "{note}"
+matrix = [
+  { key = "ollama", label = "Ollama models", path = "~/.ollama/models", note = "Remove with `ollama rm <model>`." },
+  { key = "huggingface", label = "Hugging Face cache", path = "~/.cache/huggingface", note = "Remove with `huggingface-cli delete-cache`." },
+  { key = "lmstudio", label = "LM Studio models", path = "~/.lmstudio/models", note = "Remove models inside LM Studio." },
+]

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="607" viewBox="0 0 972 607">
+<rect width="972" height="607" rx="10" fill="#1e1f29"/>
+<rect width="972" height="28" rx="10" fill="#2b2d3a"/><rect y="18" width="972" height="10" fill="#2b2d3a"/>
+<circle cx="18" cy="14" r="6" fill="#ff5f57"/><circle cx="38" cy="14" r="6" fill="#febc2e"/><circle cx="58" cy="14" r="6" fill="#28c840"/>
+<text x="486.0" y="18" fill="#9a9db0" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">clean_dump — / filters by text</text>
+<g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
+<text x="16.0" y="56" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> clean_dump · macos · 1506 items · 54.47 GB                                                                     </text>
+<text x="16.0" y="75" textLength="831.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6"> Space select  →← open/close  a all  n none  e/c expand  / filter  s sort  d delete  ? help  q quit</text>
+<text x="16.0" y="94" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#6fd3e8" font-weight="bold"> ▾ [-] PROJECT · build output in idle projects                                             40 items     58.8 MB </text>
+<text x="16.0" y="113" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [-] Project artifacts: node_modules (40)                                           sel 24.3 MB     58.8 MB </text>
+<rect x="16.0" y="118" width="940.8" height="19" fill="#d8dae6"/>
+<text x="16.0" y="132" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#1e1f29">       [x]    24.3 MB    2mo  ~/data/ai/shareX/spikes/s2-canvaskit/node_modules                                 </text>
+<text x="16.0" y="151" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]    10.2 MB     4w  ~/data/ai/shareX/packages/core/node_modules                                       </text>
+<text x="16.0" y="170" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     6.1 MB    12d  ~/data/ai/student_exercise/frontend/node_modules                                  </text>
+<text x="16.0" y="189" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     5.7 MB    2mo  ~/data/ai/lenso/packages/mobile/node_modules                                      </text>
+<text x="16.0" y="208" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     3.1 MB     4w  ~/data/ai/gitextension/apps/desktop/node_modules                                  </text>
+<text x="16.0" y="227" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     2.7 MB    2mo  ~/data/ai/voxclone/packages/desktop/node_modules                                  </text>
+<text x="16.0" y="246" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     2.7 MB     3w  ~/data/ai/ora/packages/desktop/node_modules                                       </text>
+<text x="16.0" y="265" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     2.7 MB    2mo  ~/data/ai/fluent/packages/desktop/node_modules                                    </text>
+<text x="16.0" y="284" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     592 KB     6w  ~/data/ai/voxclone/packages/mobile/node_modules                                   </text>
+<text x="16.0" y="303" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     200 KB     4w  ~/data/ai/lenso/node_modules                                                      </text>
+<text x="16.0" y="322" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     148 KB     4w  ~/data/ai/markdown_viewer/node_modules                                            </text>
+<text x="16.0" y="341" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      20 KB     4w  ~/data/ai/gitextension/apps/vscode/node_modules                                   </text>
+<text x="16.0" y="360" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      20 KB     4w  ~/data/ai/gitextension/packages/core/node_modules                                 </text>
+<text x="16.0" y="379" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      20 KB     4w  ~/data/ai/markdown_viewer/apps/mobile/node_modules                                </text>
+<text x="16.0" y="398" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      20 KB    3mo  ~/data/ai/medscan/packages/core/node_modules                                      </text>
+<text x="16.0" y="417" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      20 KB    2mo  ~/data/ai/medscan/packages/mobile/node_modules                                    </text>
+<text x="16.0" y="436" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB     4w  ~/data/ai/gitextension/packages/node/node_modules                                 </text>
+<text x="16.0" y="455" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB     4w  ~/data/ai/gitextension/packages/protocol/node_modules                             </text>
+<text x="16.0" y="474" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB     4w  ~/data/ai/gitextension/packages/react/node_modules                                </text>
+<text x="16.0" y="493" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB     4w  ~/data/ai/gitextension/packages/ui-dom/node_modules                               </text>
+<text x="16.0" y="512" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB    2mo  ~/data/ai/lenso/packages/core/node_modules                                        </text>
+<text x="16.0" y="531" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB     6d  ~/data/ai/shareX/apps/cli/node_modules                                            </text>
+<text x="16.0" y="550" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]       8 KB    2mo  ~/data/ai/fluent/packages/mobile/node_modules                                     </text>
+<text x="16.0" y="569" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Selected 1 · 24.3 MB                                                    filter:&#x27;node_modules&#x27;  3/42  sort:size </text>
+</g></svg>

@@ -1,0 +1,205 @@
+# Linux rules (Mole linux branch lib/clean/rules.sh). Allowlist only: a folder
+# in ~/.cache that no rule names is never touched.
+schema = 1
+platforms = ["linux"]
+
+[protect]
+trees = ["${XDG_DATA_HOME:-~/.local/share}/keyrings", "${XDG_CONFIG_HOME:-~/.config}/systemd",
+         "${XDG_CONFIG_HOME:-~/.config}/autostart", "${XDG_DATA_HOME:-~/.local/share}/applications",
+         "${XDG_CACHE_HOME:-~/.cache}/doc"]
+exact = ["${XDG_CACHE_HOME:-~/.cache}", "${XDG_CONFIG_HOME:-~/.config}", "${XDG_DATA_HOME:-~/.local/share}",
+         "${XDG_STATE_HOME:-~/.local/state}", "~/.local/share/Trash", "~/.var", "~/.var/app"]
+
+# ---------------------------------------------------------------- SAFE ----
+
+[[rule]]
+id = "linux.browser-cache-{key}"
+tier = "safe"
+category = "Browser caches"
+label = "{app} cache"
+root = "${XDG_CACHE_HOME:-~/.cache}/{dir}"
+owners = ["{procs}"]
+matrix = [
+  { key = "chromium", app = "Chromium", dir = "chromium", procs = "chromium" },
+  { key = "chrome", app = "Google Chrome", dir = "google-chrome", procs = "chrome" },
+  { key = "brave", app = "Brave", dir = "BraveSoftware", procs = "brave" },
+  { key = "edge", app = "Microsoft Edge", dir = "microsoft-edge", procs = "msedge" },
+  { key = "vivaldi", app = "Vivaldi", dir = "vivaldi", procs = "vivaldi-bin" },
+  { key = "firefox", app = "Firefox", dir = "mozilla/firefox", procs = "firefox" },
+  { key = "zen", app = "Zen", dir = "zen", procs = "zen" },
+]
+
+[[rule]]
+id = "linux.browser-profile-{key}"
+tier = "safe"
+category = "Browser caches"
+label = "{app} profile caches"
+root = "${XDG_CONFIG_HOME:-~/.config}/{dir}"
+select = "glob"
+patterns = ["*/GPUCache", "*/Code Cache", "*/DawnCache", "*/DawnGraphiteCache", "*/DawnWebGPUCache",
+            "*/GrShaderCache", "*/GraphiteDawnCache", "ShaderCache", "GrShaderCache", "GraphiteDawnCache",
+            "GPUPersistentCache", "component_crx_cache", "Crashpad/completed", "Crash Reports/completed"]
+type = "dir"
+owners = ["{procs}", "lock:${XDG_CONFIG_HOME:-~/.config}/{dir}"]
+matrix = [
+  { key = "chromium", app = "Chromium", dir = "chromium", procs = "chromium" },
+  { key = "chrome", app = "Google Chrome", dir = "google-chrome", procs = "chrome" },
+  { key = "brave", app = "Brave", dir = "BraveSoftware/Brave-Browser", procs = "brave" },
+  { key = "edge", app = "Microsoft Edge", dir = "microsoft-edge", procs = "msedge" },
+  { key = "vivaldi", app = "Vivaldi", dir = "vivaldi", procs = "vivaldi-bin" },
+]
+
+[[rule]]
+id = "linux.electron-{key}"
+tier = "safe"
+category = "App caches"
+label = "{app} caches"
+root = "${XDG_CONFIG_HOME:-~/.config}/{dir}"
+select = "glob"
+patterns = ["Cache", "Code Cache", "GPUCache", "DawnCache", "DawnGraphiteCache", "DawnWebGPUCache",
+            "CachedData", "CachedExtensionVSIXs", "logs", "Crashpad/completed"]
+type = "dir"
+owners = ["{procs}", "electron[0-9]*", "lock:${XDG_CONFIG_HOME:-~/.config}/{dir}"]
+matrix = [
+  { key = "vscode", app = "VS Code", dir = "Code", procs = "code" },
+  { key = "vscode-oss", app = "Code - OSS", dir = "Code - OSS", procs = "code-oss" },
+  { key = "vscodium", app = "VSCodium", dir = "VSCodium", procs = "codium" },
+  { key = "cursor", app = "Cursor", dir = "Cursor", procs = "cursor" },
+  { key = "obsidian", app = "Obsidian", dir = "obsidian", procs = "obsidian" },
+  { key = "discord", app = "Discord", dir = "discord", procs = "discord" },
+  { key = "slack", app = "Slack", dir = "Slack", procs = "slack" },
+  { key = "signal", app = "Signal", dir = "Signal", procs = "signal-desktop" },
+]
+
+[[rule]]
+id = "linux.dev-cache-{key}"
+tier = "safe"
+category = "Developer caches"
+label = "{label}"
+root = "${XDG_CACHE_HOME:-~/.cache}/{dir}"
+owners = ["{procs}"]
+matrix = [
+  { key = "yarn", label = "Yarn cache", dir = "yarn", procs = "yarn" },
+  { key = "pip", label = "pip cache", dir = "pip", procs = "pip" },
+  { key = "go-build", label = "Go build cache", dir = "go-build", procs = "go" },
+  { key = "pre-commit", label = "pre-commit cache", dir = "pre-commit", procs = "pre-commit" },
+  { key = "ruff", label = "Ruff cache", dir = "ruff", procs = "ruff" },
+  { key = "mypy", label = "mypy cache", dir = "mypy", procs = "dmypy" },
+  { key = "sccache", label = "sccache", dir = "sccache", procs = "sccache" },
+  { key = "zig", label = "Zig cache", dir = "zig", procs = "zig" },
+  { key = "composer", label = "Composer cache", dir = "composer", procs = "composer" },
+  { key = "prisma", label = "Prisma engines cache", dir = "prisma", procs = "prisma" },
+  { key = "electron", label = "Electron downloads", dir = "electron", procs = "electron" },
+  { key = "node-gyp", label = "node-gyp headers", dir = "node-gyp", procs = "node-gyp" },
+  { key = "eslint", label = "ESLint cache", dir = "eslint", procs = "eslint" },
+  { key = "prettier", label = "Prettier cache", dir = "prettier", procs = "prettier" },
+  { key = "vite", label = "Vite cache", dir = "vite", procs = "vite" },
+  { key = "webpack", label = "webpack cache", dir = "webpack", procs = "webpack" },
+  { key = "terraform", label = "Terraform plugin cache", dir = "terraform", procs = "terraform" },
+  { key = "gitlab-runner", label = "GitLab Runner cache", dir = "gitlab-runner", procs = "gitlab-runner" },
+  { key = "mise", label = "mise download cache", dir = "mise", procs = "mise" },
+  { key = "opencode", label = "OpenCode cache", dir = "opencode", procs = "opencode" },
+]
+
+[[rule]]
+id = "linux.pnpm-metadata"
+tier = "safe"
+category = "Developer caches"
+label = "pnpm metadata cache"
+root = "${XDG_CACHE_HOME:-~/.cache}/pnpm"
+exclude = ["dlx"]
+owners = ["pnpm"]
+
+[[rule]]
+id = "linux.poetry-cache"
+tier = "safe"
+category = "Developer caches"
+label = "Poetry cache"
+root = ["${XDG_CACHE_HOME:-~/.cache}/pypoetry/cache", "${XDG_CACHE_HOME:-~/.cache}/pypoetry/artifacts"]
+owners = ["poetry"]
+note = "virtualenvs/ is never touched."
+
+[[rule]]
+id = "linux.typescript-cache"
+tier = "safe"
+category = "Developer caches"
+label = "TypeScript cache"
+root = "${XDG_CACHE_HOME:-~/.cache}/typescript"
+owners = ["tsserver", "code", "code-oss", "codium", "cursor", "zed", "cmd:tsserver", "cmd:typescript-language-server"]
+
+[[rule]]
+id = "linux.uv-cache"
+tier = "safe"
+category = "Developer caches"
+label = "uv cache"
+root = "${XDG_CACHE_HOME:-~/.cache}/uv"
+select = "self"
+action = "command"
+command = ["uv", "cache", "prune"]
+requires = ["uv"]
+owners = ["uv", "uvx"]
+note = "Runs `uv cache prune`; uv's own cleanup knows what is in use."
+
+[[rule]]
+id = "linux.gcloud-logs"
+tier = "safe"
+category = "Developer caches"
+label = "Google Cloud logs"
+root = "${XDG_CONFIG_HOME:-~/.config}/gcloud/logs"
+owners = ["gcloud", "cmd:gcloud[.]py"]
+
+[[rule]]
+id = "linux.desktop-caches"
+tier = "safe"
+category = "Desktop caches"
+label = "Thumbnails and WebKitGTK caches"
+root = ["${XDG_CACHE_HOME:-~/.cache}/thumbnails", "${XDG_CACHE_HOME:-~/.cache}/webkitgtk/WebKitCache",
+        "${XDG_CACHE_HOME:-~/.cache}/webkitgtk/MediaCache"]
+owners = ["WebKitNetworkProcess", "WebKitWebProcess"]
+
+[[rule]]
+id = "linux.thunderbird-cache"
+tier = "safe"
+category = "App caches"
+label = "Thunderbird cache"
+root = "${XDG_CACHE_HOME:-~/.cache}/thunderbird/*/cache2"
+owners = ["thunderbird", "thunderbird-bin", "betterbird"]
+
+[[rule]]
+id = "linux.aur-builds"
+tier = "safe"
+category = "Package builds"
+label = "AUR build caches"
+root = ["${XDG_CACHE_HOME:-~/.cache}/yay", "${XDG_CACHE_HOME:-~/.cache}/paru"]
+owners = ["yay", "paru", "makepkg", "pacman"]
+
+[[rule]]
+id = "linux.trash"
+tier = "safe"
+category = "Trash"
+root = ["${XDG_DATA_HOME:-~/.local/share}/Trash/files", "${XDG_DATA_HOME:-~/.local/share}/Trash/info"]
+
+# -------------------------------------------------------------- REVIEW ----
+
+[[rule]]
+id = "linux.review-shader-caches"
+tier = "review"
+category = "GPU shader caches"
+label = "Shader caches"
+root = ["${XDG_CACHE_HOME:-~/.cache}/mesa_shader_cache", "${XDG_CACHE_HOME:-~/.cache}/mesa_shader_cache_db",
+        "${XDG_CACHE_HOME:-~/.cache}/nvidia", "${XDG_DATA_HOME:-~/.local/share}/Steam/steamapps/shadercache"]
+select = "self"
+min_size_mb = 200
+owners = ["steam", "steamwebhelper", "fossilize_replay"]
+note = "Games stutter while shaders are compiled again."
+
+[[rule]]
+id = "linux.review-old-installers"
+tier = "review"
+category = "Old installers in Downloads"
+root = "~/Downloads"
+select = "files"
+include = ["*.deb", "*.rpm", "*.AppImage", "*.iso", "*.zip", "*.tar.gz", "*.tar.xz"]
+max_depth = 2
+min_age_days = 30
+min_size_mb = 50

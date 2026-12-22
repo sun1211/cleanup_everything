@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="607" viewBox="0 0 972 607">
+<rect width="972" height="607" rx="10" fill="#1e1f29"/>
+<rect width="972" height="28" rx="10" fill="#2b2d3a"/><rect y="18" width="972" height="10" fill="#2b2d3a"/>
+<circle cx="18" cy="14" r="6" fill="#ff5f57"/><circle cx="38" cy="14" r="6" fill="#febc2e"/><circle cx="58" cy="14" r="6" fill="#28c840"/>
+<text x="486.0" y="18" fill="#9a9db0" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">clean_dump — results after the scan</text>
+<g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
+<text x="16.0" y="56" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> clean_dump · macos · 1506 items · 54.47 GB                                                                     </text>
+<text x="16.0" y="75" textLength="831.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6"> Space select  →← open/close  a all  n none  e/c expand  / filter  s sort  d delete  ? help  q quit</text>
+<rect x="16.0" y="80" width="940.8" height="19" fill="#d8dae6"/>
+<text x="16.0" y="94" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#1e1f29"> ▾ [ ] SAFE · rebuildable caches and old logs                                            1424 items    12.77 GB </text>
+<text x="16.0" y="113" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] User app caches (108)                                                                         11.12 GB </text>
+<text x="16.0" y="132" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] App caches (3)                                                                                617.2 MB </text>
+<text x="16.0" y="151" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]   324.3 MB     2y  ~/Library/Application Support/Microsoft/Teams/Cache                               </text>
+<text x="16.0" y="170" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]   292.4 MB     2y  ~/Library/Application Support/Microsoft/Teams/Code Cache                          </text>
+<text x="16.0" y="189" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     548 KB     2y  ~/Library/Application Support/Microsoft/Teams/GPUCache                            </text>
+<text x="16.0" y="208" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Developer caches (229)                                                                        562.2 MB </text>
+<text x="16.0" y="227" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] Package managers (1)                                                                          318.1 MB </text>
+<text x="16.0" y="246" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]   318.1 MB     3w  ~/Library/Caches/Homebrew/downloads  runs brew                                    </text>
+<text x="16.0" y="265" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Browser caches (18)                                                                           109.3 MB </text>
+<text x="16.0" y="284" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Logs and crash reports (1046)                                                                  74.5 MB </text>
+<text x="16.0" y="303" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Saved app state (17)                                                                            240 KB </text>
+<text x="16.0" y="322" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] Trash (1)                                                                                        88 KB </text>
+<text x="16.0" y="341" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      88 KB  today  ~/.Trash/.DS_Store                                                                </text>
+<text x="16.0" y="360" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] Xcode (1)                                                                                        12 KB </text>
+<text x="16.0" y="379" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]      12 KB    10d  ~/Library/Developer/Xcode/DerivedData/.DS_Store                                   </text>
+<text x="16.0" y="398" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#6fd3e8" font-weight="bold"> ▾ [ ] PROJECT · build output in idle projects                                             75 items    173.1 MB </text>
+<text x="16.0" y="417" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Project artifacts: .turbo (18)                                                                 90.8 MB </text>
+<text x="16.0" y="436" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Project artifacts: node_modules (40)                                                           58.8 MB </text>
+<text x="16.0" y="455" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▸ [ ] Project artifacts: dist (13)                                                                   15.2 MB </text>
+<text x="16.0" y="474" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] Project artifacts: .gradle (1)                                                                  7.1 MB </text>
+<text x="16.0" y="493" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     7.1 MB    2mo  ~/data/ai/medscan/packages/mobile/android/.gradle                                 </text>
+<text x="16.0" y="512" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">   ▾ [ ] Project artifacts: build (3)                                                                    1.1 MB </text>
+<text x="16.0" y="531" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     864 KB    2mo  ~/data/ai/medscan/packages/mobile/ios/build                                       </text>
+<text x="16.0" y="550" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">       [ ]     200 KB    3mo  ~/data/ai/medscan/packages/mobile/android/build                                   </text>
+<text x="16.0" y="569" textLength="940.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Selected 0 · 0 B                                                                               1/37  sort:size </text>
+</g></svg>

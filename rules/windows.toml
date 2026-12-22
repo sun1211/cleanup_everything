@@ -1,0 +1,157 @@
+# Windows rules (Mole windows branch lib/clean/*.ps1). "~" is %USERPROFILE%.
+schema = 1
+platforms = ["windows"]
+
+[protect]
+trees = ["${LOCALAPPDATA}/JetBrains/Toolbox", "${APPDATA}/Microsoft/Windows/Start Menu"]
+exact = ["~/AppData", "${LOCALAPPDATA}", "${APPDATA}", "~/AppData/LocalLow", "${LOCALAPPDATA}/Packages",
+         "${LOCALAPPDATA}/Temp", "~/OneDrive", "~/source", "~/source/repos"]
+# DPAPI master keys, credential vault, certificates: beside real caches in AppData.
+segments = ["Microsoft/Credentials", "Microsoft/Protect", "Microsoft/Crypto", "Microsoft/Vault",
+            "Microsoft/SystemCertificates", "Microsoft/Windows/Start Menu"]
+
+# ---------------------------------------------------------------- SAFE ----
+
+[[rule]]
+id = "win.temp-files"
+tier = "safe"
+category = "Temporary files"
+label = "Temp files (older than 7 days)"
+root = "${TEMP}"
+select = "files"
+min_age_days = 7
+
+[[rule]]
+id = "win.crash-reports"
+tier = "safe"
+category = "Logs and crash reports"
+label = "Crash dumps and error reports"
+root = ["${LOCALAPPDATA}/CrashDumps", "${LOCALAPPDATA}/Microsoft/Windows/WER/ReportArchive",
+        "${LOCALAPPDATA}/Microsoft/Windows/WER/ReportQueue"]
+min_age_days = 7
+
+[[rule]]
+id = "win.chromium-{key}"
+tier = "safe"
+category = "Browser caches"
+label = "{app} caches"
+root = "${LOCALAPPDATA}/{dir}/User Data"
+select = "glob"
+patterns = ["*/Cache", "*/Code Cache", "*/GPUCache", "*/DawnCache", "*/DawnGraphiteCache", "*/DawnWebGPUCache",
+            "*/GrShaderCache", "*/GraphiteDawnCache", "*/Service Worker/CacheStorage", "ShaderCache",
+            "GrShaderCache", "GraphiteDawnCache", "component_crx_cache", "Crashpad/reports"]
+type = "dir"
+owners = ["{proc}", "lock:${LOCALAPPDATA}/{dir}/User Data"]
+matrix = [
+  { key = "chrome", app = "Chrome", dir = "Google/Chrome", proc = "chrome" },
+  { key = "edge", app = "Edge", dir = "Microsoft/Edge", proc = "msedge" },
+  { key = "brave", app = "Brave", dir = "BraveSoftware/Brave-Browser", proc = "brave" },
+  { key = "vivaldi", app = "Vivaldi", dir = "Vivaldi", proc = "vivaldi" },
+]
+
+[[rule]]
+id = "win.firefox-cache"
+tier = "safe"
+category = "Browser caches"
+label = "Firefox caches"
+root = "${LOCALAPPDATA}/Mozilla/Firefox/Profiles"
+select = "glob"
+patterns = ["*/cache2", "*/startupCache", "*/jumpListCache"]
+type = "dir"
+owners = ["firefox"]
+
+[[rule]]
+id = "win.electron-{key}"
+tier = "safe"
+category = "App caches"
+label = "{app} caches"
+root = "${APPDATA}/{dir}"
+select = "glob"
+patterns = ["Cache", "Code Cache", "GPUCache", "DawnCache", "CachedData", "CachedExtensionVSIXs",
+            "CachedExtensions", "logs"]
+type = "dir"
+owners = ["{proc}"]
+matrix = [
+  { key = "vscode", app = "VS Code", dir = "Code", proc = "code" },
+  { key = "vscode-insiders", app = "VS Code Insiders", dir = "Code - Insiders", proc = "code - insiders" },
+  { key = "cursor", app = "Cursor", dir = "Cursor", proc = "cursor" },
+  { key = "slack", app = "Slack", dir = "Slack", proc = "slack" },
+  { key = "discord", app = "Discord", dir = "discord", proc = "discord" },
+  { key = "teams", app = "Microsoft Teams (classic)", dir = "Microsoft/Teams", proc = "teams" },
+]
+
+[[rule]]
+id = "win.dev-cache-{key}"
+tier = "safe"
+category = "Developer caches"
+label = "{label}"
+root = "{path}"
+owners = ["{proc}"]
+matrix = [
+  { key = "npm", label = "npm cache", path = "${LOCALAPPDATA}/npm-cache/_cacache", proc = "npm" },
+  { key = "yarn", label = "Yarn cache", path = "${LOCALAPPDATA}/Yarn/Cache", proc = "yarn" },
+  { key = "pip", label = "pip cache", path = "${LOCALAPPDATA}/pip/Cache", proc = "pip" },
+  { key = "poetry", label = "Poetry cache", path = "${LOCALAPPDATA}/pypoetry/Cache/cache", proc = "poetry" },
+  { key = "nuget-v3", label = "NuGet HTTP cache", path = "${LOCALAPPDATA}/NuGet/v3-cache", proc = "dotnet" },
+  { key = "nuget-plugins", label = "NuGet plugins cache", path = "${LOCALAPPDATA}/NuGet/plugins-cache", proc = "dotnet" },
+  { key = "electron", label = "Electron downloads", path = "${LOCALAPPDATA}/electron/Cache", proc = "electron" },
+  { key = "node-gyp", label = "node-gyp cache", path = "${LOCALAPPDATA}/node-gyp/Cache", proc = "node-gyp" },
+  { key = "go-build", label = "Go build cache", path = "${LOCALAPPDATA}/go-build", proc = "go" },
+  { key = "typescript", label = "TypeScript cache", path = "${LOCALAPPDATA}/Microsoft/TypeScript", proc = "code" },
+  { key = "gcloud-logs", label = "Google Cloud logs", path = "${APPDATA}/gcloud/logs", proc = "gcloud" },
+  { key = "terraform", label = "Terraform plugin cache", path = "${APPDATA}/terraform.d/plugin-cache", proc = "terraform" },
+]
+
+[[rule]]
+id = "win.visual-studio-caches"
+tier = "safe"
+category = "Developer caches"
+label = "Visual Studio component caches"
+root = ["${LOCALAPPDATA}/Microsoft/VisualStudio/*/ComponentModelCache",
+        "${LOCALAPPDATA}/Microsoft/VisualStudio/*/ImageCache"]
+owners = ["devenv"]
+
+[[rule]]
+id = "win.recycle-bin"
+tier = "safe"
+category = "Trash"
+label = "Recycle Bin"
+action = "command"
+command = ["powershell", "-NoProfile", "-NonInteractive", "-Command", "Clear-RecycleBin -Force -ErrorAction SilentlyContinue"]
+requires = ["powershell"]
+note = "Empties the Recycle Bin of every drive; its size is not measured."
+
+# -------------------------------------------------------------- REVIEW ----
+
+[[rule]]
+id = "win.review-shader-caches"
+tier = "review"
+category = "GPU shader caches"
+label = "Shader caches"
+root = ["${LOCALAPPDATA}/D3DSCache", "${LOCALAPPDATA}/NVIDIA/DXCache", "${LOCALAPPDATA}/NVIDIA/GLCache",
+        "${LOCALAPPDATA}/AMD/DxCache", "${LOCALAPPDATA}/AMD/VkCache", "${LOCALAPPDATA}/Intel/ShaderCache",
+        "${LOCALAPPDATA}/Microsoft/DirectX Shader Cache"]
+select = "self"
+min_size_mb = 200
+note = "Games stutter while shaders are compiled again."
+
+[[rule]]
+id = "win.review-android-images"
+tier = "review"
+category = "Developer stores"
+label = "Android system images"
+root = "${LOCALAPPDATA}/Android/Sdk/system-images"
+select = "self"
+min_size_mb = 200
+note = "Prefer the SDK Manager."
+
+[[rule]]
+id = "win.review-old-installers"
+tier = "review"
+category = "Old installers in Downloads"
+root = "~/Downloads"
+select = "files"
+include = ["*.exe", "*.msi", "*.msix", "*.zip", "*.iso"]
+max_depth = 2
+min_age_days = 30
+min_size_mb = 50

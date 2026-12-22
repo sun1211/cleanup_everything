@@ -1,0 +1,54 @@
+# Caches in dot folders that macOS and Linux tools share.
+schema = 1
+platforms = ["posix"]
+
+[[rule]]
+id = "posix.npm-cache"
+tier = "safe"
+category = "Developer caches"
+label = "npm cache"
+root = ["~/.npm/_cacache", "~/.npm/_logs", "~/.tnpm/_cacache", "~/.tnpm/_logs"]
+owners = ["npm", "tnpm"]
+
+[[rule]]
+id = "posix.node-build-caches"
+tier = "safe"
+category = "Developer caches"
+label = "node-gyp / Turbo / Parcel caches"
+root = ["~/.node-gyp", "~/.turbo/cache", "~/.parcel-cache"]
+owners = ["node-gyp", "turbo", "parcel"]
+
+[[rule]]
+id = "posix.version-manager-downloads"
+tier = "safe"
+category = "Developer caches"
+label = "pyenv / rbenv downloads"
+root = ["~/.pyenv/cache", "~/.rbenv/cache"]
+owners = ["python-build", "ruby-build"]
+
+[[rule]]
+id = "posix.ruby-perl-php-caches"
+tier = "safe"
+category = "Developer caches"
+label = "RubyGems / Bundler / CPAN / Composer caches"
+root = ["~/.gem/specs", "~/.bundle/cache", "~/.cpan/build", "~/.composer/cache"]
+owners = ["gem", "bundle", "cpan", "cpanm", "composer"]
+
+[[rule]]
+id = "posix.rubygems-packages"
+tier = "safe"
+category = "Developer caches"
+label = "RubyGems package cache"
+root = "~/.gem/ruby/*/cache"
+select = "files"
+include = ["*.gem"]
+max_depth = 1
+owners = ["gem", "bundle"]
+
+[[rule]]
+id = "posix.oh-my-zsh-cache"
+tier = "safe"
+category = "Developer caches"
+label = "Oh My Zsh cache"
+root = "~/.oh-my-zsh/cache"
+exclude = ["completions"]
