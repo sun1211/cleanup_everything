@@ -4,32 +4,32 @@
 <circle cx="18" cy="14" r="6" fill="#ff5f57"/><circle cx="38" cy="14" r="6" fill="#febc2e"/><circle cx="58" cy="14" r="6" fill="#28c840"/>
 <text x="486.0" y="18" fill="#9a9db0" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">clean_dump — d shows everything selected, then asks for yes</text>
 <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
-<text x="16.0" y="56" textLength="243.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Delete 1499 items · 12.93 GB</text>
-<text x="16.0" y="75" textLength="537.6" lengthAdjust="spacingAndGlyphs" fill="#f1d36b"> ! 1 item runs a command instead (e.g. brew cleanup --prune=all)</text>
-<text x="16.0" y="94" textLength="772.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6"> Items are deleted permanently, not moved to the Trash. Caches rebuild; REVIEW data may not.</text>
-<text x="16.0" y="132" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    4.17 GB  ~/Library/Caches/CocoaPods</text>
-<text x="16.0" y="151" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    2.62 GB  ~/Library/Caches/com.docker.docker</text>
-<text x="16.0" y="170" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    1.58 GB  ~/Library/Caches/copilot</text>
-<text x="16.0" y="189" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   723.1 MB  ~/Library/Caches/dotslash</text>
-<text x="16.0" y="208" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   497.0 MB  ~/Library/Caches/ReactNative</text>
-<text x="16.0" y="227" textLength="436.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   378.0 MB  ~/Library/Caches/electron-builder</text>
-<text x="16.0" y="246" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   356.5 MB  ~/Library/Caches/node-gyp</text>
-<text x="16.0" y="265" textLength="588.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   324.3 MB  ~/Library/Application Support/Microsoft/Teams/Cache</text>
-<text x="16.0" y="284" textLength="453.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   318.1 MB  ~/Library/Caches/Homebrew/downloads</text>
-<text x="16.0" y="303" textLength="630.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   292.4 MB  ~/Library/Application Support/Microsoft/Teams/Code Cache</text>
-<text x="16.0" y="322" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   230.6 MB  ~/Library/Caches/electron</text>
-<text x="16.0" y="341" textLength="630.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   201.5 MB  ~/.expo/ios-simulator-app-cache/Exponent-2.32.17.tar.app</text>
-<text x="16.0" y="360" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   178.4 MB  ~/Library/Caches/org.swift.swiftpm</text>
-<text x="16.0" y="379" textLength="621.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   156.9 MB  ~/.expo/ios-simulator-app-cache/Exponent-2.24.3.tar.app</text>
-<text x="16.0" y="398" textLength="537.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   121.1 MB  ~/.expo/android-apk-cache/Exponent-2.24.6.apk</text>
-<text x="16.0" y="417" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    85.4 MB  ~/Library/Caches/GeoServices</text>
-<text x="16.0" y="436" textLength="403.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ    85.0 MB  ~/data/ai/gitextension/.turbo</text>
-<text x="16.0" y="455" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    79.7 MB  ~/Library/Caches/ort.pyke.io</text>
-<text x="16.0" y="474" textLength="831.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    63.1 MB  ~/Library/Application Support/Microsoft Edge/Default/Service Worker/CacheStorage</text>
-<text x="16.0" y="493" textLength="327.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    50.5 MB  ~/Library/Caches/pip</text>
-<text x="16.0" y="512" textLength="428.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    44.4 MB  ~/Library/Caches/com.apple.helpd</text>
-<text x="16.0" y="531" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    37.3 MB  ~/Library/Caches/.wrangler</text>
-<text x="16.0" y="550" textLength="571.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    36.9 MB  ~/Library/Caches/com.apple.VisualIntelligenceCore</text>
-<text x="16.0" y="569" textLength="302.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  1-23 of 1499 · ↑↓ PgUp PgDn scroll</text>
+<text x="16.0" y="56" textLength="226.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Delete 30 items · 19.45 GB</text>
+<text x="16.0" y="75" textLength="772.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6"> Items are deleted permanently, not moved to the Trash. Caches rebuild; REVIEW data may not.</text>
+<text x="16.0" y="113" textLength="596.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    3.20 GB  ~/Library/Developer/Xcode/DerivedData/Weather-abcdef</text>
+<text x="16.0" y="132" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    2.40 GB  ~/Library/Caches/CocoaPods</text>
+<text x="16.0" y="151" textLength="336.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ    2.10 GB  ~/Projects/api/target</text>
+<text x="16.0" y="170" textLength="453.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    1.90 GB  ~/Library/Caches/com.spotify.client</text>
+<text x="16.0" y="189" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    1.30 GB  ~/.npm/_cacache/content-v2</text>
+<text x="16.0" y="208" textLength="403.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ    1.20 GB  ~/Projects/ml-notebooks/.venv</text>
+<text x="16.0" y="227" textLength="579.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    1.10 GB  ~/Library/Developer/Xcode/DerivedData/Notes-123456</text>
+<text x="16.0" y="246" textLength="336.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   880.0 MB  ~/Library/Caches/Yarn</text>
+<text x="16.0" y="265" textLength="411.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ   830.0 MB  ~/Projects/mobile-app/ios/Pods</text>
+<text x="16.0" y="284" textLength="428.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ   720.0 MB  ~/Projects/shop-web/node_modules</text>
+<text x="16.0" y="303" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   640.0 MB  ~/Library/Caches/org.swift.swiftpm</text>
+<text x="16.0" y="322" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ   540.0 MB  ~/Projects/mobile-app/node_modules</text>
+<text x="16.0" y="341" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   450.0 MB  ~/Library/Caches/com.figma.Desktop</text>
+<text x="16.0" y="360" textLength="537.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   410.0 MB  ~/Library/Application Support/Code/CachedData</text>
+<text x="16.0" y="379" textLength="680.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   330.0 MB  ~/Library/Application Support/Google/Chrome/Default/Code Cache</text>
+<text x="16.0" y="398" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  PROJ   310.0 MB  ~/Projects/shop-web/.next</text>
+<text x="16.0" y="417" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   310.0 MB  ~/Library/Caches/electron</text>
+<text x="16.0" y="436" textLength="327.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   210.0 MB  ~/Library/Caches/pip</text>
+<text x="16.0" y="455" textLength="495.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   180.0 MB  ~/Library/Application Support/Code/Cache</text>
+<text x="16.0" y="474" textLength="344.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   160.0 MB  ~/.cache/prisma/master</text>
+<text x="16.0" y="493" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE   120.0 MB  ~/Library/Caches/node-gyp</text>
+<text x="16.0" y="512" textLength="436.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    96.0 MB  ~/Library/Caches/com.apple.Safari</text>
+<text x="16.0" y="531" textLength="697.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    96.0 MB  ~/Library/Application Support/Google/Chrome/Profile 1/Code Cache</text>
+<text x="16.0" y="550" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  SAFE    42.0 MB  ~/.npm/_cacache/index-v5</text>
+<text x="16.0" y="569" textLength="285.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  1-24 of 30 · ↑↓ PgUp PgDn scroll</text>
 <text x="16.0" y="588" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Type yes and press Enter to delete, Esc to cancel: _</text>
 </g></svg>

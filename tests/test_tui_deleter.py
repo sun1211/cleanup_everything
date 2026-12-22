@@ -5,7 +5,7 @@ exercise refusals, then check the files are still there."""
 import os
 import unittest
 
-from helpers import FakePlatform, make_home, touch
+from helpers import FakePlatform, make_home, touch, under
 
 from cleandump.deleter import Deleter
 from cleandump.guards import Guards
@@ -104,22 +104,22 @@ class DeleterDryRunTest(unittest.TestCase):
         self.guards = Guards(self.plat, Protect(trees=["~/keep"]), Protect(), [])
 
     def item(self, rel, **kw):
-        p = os.path.join(self.home, rel)
+        p = under(self.home, rel)
         st = os.lstat(p)
         return Item(path=p, rule_id="t", tier="safe", category="T", identity=(st.st_dev, st.st_ino),
                     dev=st.st_dev, size=st.st_size, **kw)
 
     def test_dry_run_removes_nothing(self):
-        touch(os.path.join(self.home, "c/a/f"))
+        touch(under(self.home, "c/a/f"))
         it = self.item("c/a")
         out = Deleter(self.plat, self.guards, None, dry_run=True).run([it])
         self.assertEqual(out[0].status, "would-remove")
-        self.assertTrue(os.path.exists(os.path.join(self.home, "c/a/f")))
+        self.assertTrue(os.path.exists(under(self.home, "c/a/f")))
 
     def test_refusals_before_any_removal(self):
-        touch(os.path.join(self.home, "keep/x"))
-        touch(os.path.join(self.home, "c/b/f"))
-        touch(os.path.join(self.home, "c/r/f"))
+        touch(under(self.home, "keep/x"))
+        touch(under(self.home, "c/b/f"))
+        touch(under(self.home, "c/r/f"))
         protected = self.item("keep/x")
         changed = self.item("c/b")
         changed.identity = (changed.identity[0], changed.identity[1] + 999999)
@@ -131,7 +131,7 @@ class DeleterDryRunTest(unittest.TestCase):
         self.assertEqual([o.message for o in out],
                          ["protected", "changed since the scan", "busyapp is running", "review-only item"])
         for rel in ("keep/x", "c/b/f", "c/r/f"):
-            self.assertTrue(os.path.exists(os.path.join(self.home, rel)))
+            self.assertTrue(os.path.exists(under(self.home, rel)))
 
 
 if __name__ == "__main__":

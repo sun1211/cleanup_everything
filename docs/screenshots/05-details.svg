@@ -5,12 +5,12 @@
 <text x="486.0" y="18" fill="#9a9db0" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">clean_dump — Enter shows an item&#x27;s details</text>
 <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
 <text x="16.0" y="56" textLength="109.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold"> Item details</text>
-<text x="16.0" y="94" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Path      /Users/tam/Library/Caches/CocoaPods</text>
+<text x="16.0" y="94" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Path      /Users/you/Library/Caches/CocoaPods</text>
 <text x="16.0" y="113" textLength="134.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Tier      SAFE</text>
 <text x="16.0" y="132" textLength="226.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Group     User app caches</text>
 <text x="16.0" y="151" textLength="226.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Rule      mac.user-caches</text>
-<text x="16.0" y="170" textLength="159.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Size      4.17 GB</text>
-<text x="16.0" y="189" textLength="235.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Newest    2026-12-13 19:42</text>
+<text x="16.0" y="170" textLength="159.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Size      2.40 GB</text>
+<text x="16.0" y="189" textLength="235.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Newest    2026-12-13 13:47</text>
 <text x="16.0" y="208" textLength="151.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Action    delete</text>
 <text x="16.0" y="227" textLength="126.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Deletable yes</text>
 <text x="16.0" y="265" textLength="756.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">  Note      Apple: apps must survive a removed cache folder; it is rebuilt on next launch.</text>

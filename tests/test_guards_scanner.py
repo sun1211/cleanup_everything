@@ -2,7 +2,7 @@ import os
 import subprocess
 import unittest
 
-from helpers import FakePlatform, make_home, run_scan, touch, write_rules
+from helpers import FakePlatform, make_home, run_scan, symlink_or_skip, touch, under, write_rules
 
 from cleandump.guards import Guards
 from cleandump.rules import Protect
@@ -17,11 +17,11 @@ class GuardsTest(unittest.TestCase):
         self.g = Guards(self.plat, prot, rules_only, ["~/mine/*/precious"])
 
     def why(self, rel, **kw):
-        return self.g.lexical(os.path.join(self.home, rel) if rel else self.home, **kw)
+        return self.g.lexical(under(self.home, rel) if rel else self.home, **kw)
 
     def test_home_and_outside(self):
         self.assertEqual(self.why(""), "home folder")
-        self.assertEqual(self.g.lexical("/etc/passwd"), "outside home")
+        self.assertEqual(self.g.lexical(os.path.abspath(os.path.join(os.sep, "etc", "passwd"))), "outside home")
         self.assertEqual(self.g.lexical(self.home + "/a/../b"), "unnormalized path")
 
     def test_protect_lists(self):
@@ -44,7 +44,7 @@ class GuardsTest(unittest.TestCase):
     def test_links(self):
         real = os.path.join(self.home, "real")
         touch(os.path.join(real, "f"))
-        os.symlink(real, os.path.join(self.home, "link"))
+        symlink_or_skip(self, real, os.path.join(self.home, "link"))
         self.assertEqual(self.g.link_reason(os.path.join(self.home, "link")), "is a link")
         self.assertEqual(self.g.link_reason(os.path.join(self.home, "link", "f")), "a folder above is a link")
         self.assertIsNone(self.g.link_reason(os.path.join(real, "f")))
@@ -56,14 +56,14 @@ class ScannerTest(unittest.TestCase):
         self.rules = os.path.join(self.home, "rules")
 
     def h(self, rel):
-        return os.path.join(self.home, rel)
+        return under(self.home, rel)
 
     def test_children_exclude_owner_and_link(self):
         touch(self.h("C/app.one/blob"), 8192)
         touch(self.h("C/app.two/blob"), 8192)
         touch(self.h("C/Keep/blob"))
         touch(self.h("C/runner/blob"))
-        os.symlink(self.h("C/app.one"), self.h("C/alias"))
+        symlink_or_skip(self, self.h("C/app.one"), self.h("C/alias"))
         write_rules(self.rules, "r.toml", """
             [[rule]]
             id = "c"

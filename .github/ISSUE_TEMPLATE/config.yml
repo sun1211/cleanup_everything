@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report data loss or a safety problem privately
+    url: https://github.com/sun1211/cleanup_everything/security/advisories/new
+    about: For a rule or guard that can delete data you would lose, when the details are private.

@@ -42,6 +42,18 @@ def make_home(testcase) -> str:
     return home
 
 
+def under(home: str, rel: str) -> str:
+    """home + a "/"-separated relative path, in this OS's own form."""
+    return os.path.normpath(os.path.join(home, *rel.split("/")))
+
+
+def symlink_or_skip(testcase, src: str, dst: str) -> None:
+    try:
+        os.symlink(src, dst, target_is_directory=os.path.isdir(src))
+    except (OSError, NotImplementedError) as e:  # Windows without Developer Mode
+        testcase.skipTest(f"cannot create symlinks here: {e}")
+
+
 def touch(path: str, size: int = 4096, age_days: float = 0) -> str:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "wb") as f:

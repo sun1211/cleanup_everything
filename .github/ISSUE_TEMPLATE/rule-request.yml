@@ -1,0 +1,38 @@
+name: Rule request
+description: Suggest a cache, log or build folder that clean_dump should find.
+title: "[rule] "
+labels: ["rule request"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: Path
+      placeholder: ~/.cache/sometool
+    validations:
+      required: true
+  - type: input
+    id: platforms
+    attributes:
+      label: Platforms
+      placeholder: linux, macos
+    validations:
+      required: true
+  - type: textarea
+    id: rebuildable
+    attributes:
+      label: Why it is safe to delete
+      description: Link the tool's docs if they say the folder is a cache, or explain how it is rebuilt.
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: Process that uses it
+      description: clean_dump keeps the folder while this process runs.
+      placeholder: sometool
+  - type: textarea
+    id: toml
+    attributes:
+      label: Rule (optional)
+      description: The [[rule]] block, if you already wrote and tested one in your user rules folder.
+      render: toml

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    # Windows support is new and not yet verified on real machines: its failures
+    # are reported but do not fail the build until it is.
+    continue-on-error: ${{ matrix.os == 'windows-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Compile
+        run: python -m compileall -q cleandump tests docs
+      - name: Validate every rule file for every platform
+        run: python -m cleandump rules --check --no-user-rules
+      - name: Unit tests
+        working-directory: tests
+        run: python -m unittest -v
+      - name: Read-only scan of the runner (never deletes)
+        run: python -m cleandump --report --no-projects --no-user-rules

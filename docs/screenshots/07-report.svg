@@ -5,32 +5,32 @@
 <text x="486.0" y="18" fill="#9a9db0" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">clean_dump --report</text>
 <g font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" xml:space="preserve">
 <text x="16.0" y="56" textLength="84.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">clean_dump</text>
-<text x="100.0" y="56" textLength="428.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6"> · macos · 1506 items · 54.47 GB · scanned in 13.6s</text>
+<text x="100.0" y="56" textLength="403.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6"> · macos · 36 items · 42.35 GB · scanned in 0.0s</text>
 <text x="16.0" y="94" textLength="319.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" font-weight="bold">SAFE - rebuildable caches and old logs</text>
-<text x="16.0" y="113" textLength="302.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">    11.12 GB    108  User app caches</text>
-<text x="32.8" y="132" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   4.17 GB     8d  ~/Library/Caches/CocoaPods</text>
-<text x="32.8" y="151" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   2.62 GB     1d  ~/Library/Caches/com.docker.docker</text>
-<text x="32.8" y="170" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   1.58 GB  today  ~/Library/Caches/copilot</text>
-<text x="32.8" y="189" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  723.1 MB     5w  ~/Library/Caches/dotslash</text>
-<text x="32.8" y="208" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  497.0 MB     5w  ~/Library/Caches/ReactNative</text>
-<text x="32.8" y="227" textLength="436.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  378.0 MB    10d  ~/Library/Caches/electron-builder</text>
-<text x="32.8" y="246" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  356.5 MB    2mo  ~/Library/Caches/node-gyp</text>
-<text x="32.8" y="265" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  230.6 MB  today  ~/Library/Caches/electron</text>
-<text x="32.8" y="284" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  178.4 MB  today  ~/Library/Caches/org.swift.swiftpm</text>
-<text x="32.8" y="303" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   85.4 MB  today  ~/Library/Caches/GeoServices</text>
-<text x="32.8" y="322" textLength="394.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   79.7 MB     3w  ~/Library/Caches/ort.pyke.io</text>
-<text x="32.8" y="341" textLength="327.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   50.5 MB    10d  ~/Library/Caches/pip</text>
-<text x="32.8" y="360" textLength="428.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   44.4 MB  today  ~/Library/Caches/com.apple.helpd</text>
-<text x="32.8" y="379" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   37.3 MB   23mo  ~/Library/Caches/.wrangler</text>
-<text x="32.8" y="398" textLength="571.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   36.9 MB     5w  ~/Library/Caches/com.apple.VisualIntelligenceCore</text>
-<text x="32.8" y="417" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   19.5 MB  today  ~/Library/Caches/com.apple.parsecd</text>
-<text x="32.8" y="436" textLength="537.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   10.8 MB  today  ~/Library/Caches/com.apple.AppleMediaServices</text>
-<text x="32.8" y="455" textLength="554.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    9.2 MB  today  ~/Library/Caches/com.apple.ctcategories.service</text>
-<text x="32.8" y="474" textLength="327.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    7.1 MB     3w  ~/Library/Caches/bun</text>
-<text x="32.8" y="493" textLength="504.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    4.7 MB  today  ~/Library/Caches/com.apple.amsengagementd</text>
-<text x="32.8" y="512" textLength="495.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    4.6 MB  today  ~/Library/Caches/com.apple.appstoreagent</text>
-<text x="32.8" y="531" textLength="495.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    4.2 MB  today  ~/Library/Caches/com.apple.ap.adprivacyd</text>
-<text x="32.8" y="550" textLength="428.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    3.9 MB  today  ~/Library/Caches/com.apple.tipsd</text>
-<text x="32.8" y="569" textLength="487.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">    3.7 MB  today  ~/Library/Caches/com.apple.itunescloudd</text>
+<text x="16.0" y="113" textLength="302.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">     6.94 GB      9  User app caches</text>
+<text x="32.8" y="132" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   2.40 GB     9d  ~/Library/Caches/CocoaPods</text>
+<text x="32.8" y="151" textLength="453.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   1.90 GB  today  ~/Library/Caches/com.spotify.client</text>
+<text x="32.8" y="170" textLength="336.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  880.0 MB    12d  ~/Library/Caches/Yarn</text>
+<text x="32.8" y="189" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  640.0 MB     3d  ~/Library/Caches/org.swift.swiftpm</text>
+<text x="32.8" y="208" textLength="445.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  450.0 MB     1d  ~/Library/Caches/com.figma.Desktop</text>
+<text x="32.8" y="227" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  310.0 MB     5w  ~/Library/Caches/electron</text>
+<text x="32.8" y="246" textLength="327.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  210.0 MB     2w  ~/Library/Caches/pip</text>
+<text x="32.8" y="265" textLength="369.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  120.0 MB    2mo  ~/Library/Caches/node-gyp</text>
+<text x="32.8" y="284" textLength="436.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   96.0 MB  today  ~/Library/Caches/com.apple.Safari</text>
+<text x="16.0" y="303" textLength="218.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">     4.30 GB      2  Xcode</text>
+<text x="32.8" y="322" textLength="596.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   3.20 GB     2w  ~/Library/Developer/Xcode/DerivedData/Weather-abcdef</text>
+<text x="32.8" y="341" textLength="579.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   1.10 GB     7w  ~/Library/Developer/Xcode/DerivedData/Notes-123456</text>
+<text x="16.0" y="360" textLength="310.8" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">     1.50 GB      3  Developer caches</text>
+<text x="32.8" y="379" textLength="378.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   1.30 GB     5d  ~/.npm/_cacache/content-v2</text>
+<text x="32.8" y="398" textLength="344.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  160.0 MB     4w  ~/.cache/prisma/master</text>
+<text x="32.8" y="417" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   42.0 MB     5d  ~/.npm/_cacache/index-v5</text>
+<text x="16.0" y="436" textLength="260.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">    614.0 MB      3  App caches</text>
+<text x="32.8" y="455" textLength="537.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  410.0 MB     6d  ~/Library/Application Support/Code/CachedData</text>
+<text x="32.8" y="474" textLength="495.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  180.0 MB     6d  ~/Library/Application Support/Code/Cache</text>
+<text x="32.8" y="493" textLength="487.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   24.0 MB     2d  ~/Library/Application Support/Code/logs</text>
+<text x="16.0" y="512" textLength="294.0" lengthAdjust="spacingAndGlyphs" fill="#d8dae6">    438.0 MB      3  Browser caches</text>
+<text x="32.8" y="531" textLength="680.4" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  330.0 MB     1d  ~/Library/Application Support/Google/Chrome/Default/Code Cache</text>
+<text x="32.8" y="550" textLength="697.2" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   96.0 MB     4d  ~/Library/Application Support/Google/Chrome/Profile 1/Code Cache</text>
+<text x="32.8" y="569" textLength="663.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">   12.0 MB     1d  ~/Library/Application Support/Google/Chrome/Default/GPUCache</text>
 <text x="16.0" y="588" textLength="411.6" lengthAdjust="spacingAndGlyphs" fill="#d8dae6" opacity="0.6">  … (the report lists every item; shortened here)</text>
 </g></svg>

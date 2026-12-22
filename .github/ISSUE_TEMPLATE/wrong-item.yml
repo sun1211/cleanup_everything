@@ -1,0 +1,50 @@
+name: Listed something that is not junk
+description: clean_dump offered to delete data you would lose, or something an app needs. Highest priority.
+title: "[wrong item] "
+labels: ["wrong item", "safety"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you: these reports matter most. If you lost data, say so. If the path or its contents are
+        private, describe it instead of pasting it, or use **Security → Report a vulnerability**.
+  - type: input
+    id: path
+    attributes:
+      label: Path that was listed
+      description: Use ~ for your home folder.
+      placeholder: ~/Library/Caches/com.example.app
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: Press Enter on the item in clean_dump to see it.
+      placeholder: mac.user-caches
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is not safe to delete
+      description: What lives there, which app owns it, what broke or would break.
+    validations:
+      required: true
+  - type: dropdown
+    id: deleted
+    attributes:
+      label: Did you delete it?
+      options: ["No, I noticed before deleting", "Yes"]
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      placeholder: macOS 15.2 / Ubuntu 24.04 / Windows 11 24H2
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: clean_dump version
+      description: Output of `./clean_dump --version`.

@@ -1,35 +1,75 @@
-# clean_dump
+<h1 align="center">clean_dump</h1>
 
-A cross-platform (macOS, Linux, Windows) scanner for rebuildable junk: caches, old logs, build output.
-It scans, shows **every** item it found in an interactive terminal tree (groups expand and collapse,
-nothing is cut off), and you pick one, many or all items to delete. Nothing is ever deleted without
-your selection plus typing `yes`.
+<p align="center">
+  <b>See every cache, log and build folder that is filling your disk, then delete only what you pick.</b><br>
+  macOS · Linux · Windows · Python standard library, nothing to install
+</p>
 
-The rules are distilled from Mole (`tw93/Mole`, GPL-3.0), from its `main` (macOS), `linux` and
-`windows` branches. See `refer_project/scan_clean_dump_file`.
+<p align="center">
+  <a href="https://github.com/sun1211/cleanup_everything/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/sun1211/cleanup_everything/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776ab">
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey">
+  <img alt="Dependencies: none" src="https://img.shields.io/badge/dependencies-none-brightgreen">
+</p>
 
-No dependencies: Python 3.11+ standard library only. 145 rules in 5 files (macOS 64, Linux 83,
-Windows 56 apply; a platform with no file of its own still gets the 32 shared rules).
+<p align="center">
+  <img src="docs/screenshots/02-expand-select.svg" alt="clean_dump: an expanded group with three caches selected" width="860">
+</p>
 
-### Project layout
+clean_dump scans your home folder for junk that rebuilds itself: app and browser caches, package
+manager caches, old logs, Xcode DerivedData, and `node_modules` / `target` / `.venv` in projects you
+have not touched for a week. It lists **every** item it found in a terminal tree, with size and age,
+and you choose one, many or all of them. Nothing is deleted until you have seen the full list and
+typed `yes`.
 
+## Features
+
+- **Shows everything.** Tier → group → item; big groups start collapsed, `e` expands all. Nothing is
+  hidden behind a "top 10".
+- **You pick.** Select an item, a whole group, a whole tier, or all safe items; filter with `/`.
+- **Allowlist rules.** It only offers folders a rule names exactly. An unknown folder is never touched.
+- **Guards that win over every rule.** Keys, sign-ins, browser profiles, cloud folders, git-tracked
+  files, folders of running apps, links and other disks are kept. Every guard runs again right
+  before each delete.
+- **Three tiers.** SAFE caches, PROJECT build output in idle projects, and REVIEW (large stores such as
+  Gradle caches or AI models that only you can judge, never selected by `a`).
+- **Rules are TOML.** 145 rules in five files; add, replace or disable rules in your own file without
+  editing the project. A broken rule disables only itself.
+- **No install.** Python 3.11+ standard library; launchers for sh, cmd and PowerShell.
+
+## Quick start
+
+```sh
+git clone https://github.com/sun1211/cleanup_everything.git
+cd cleanup_everything
+./clean_dump --dry-run          # look around safely: the delete step only shows what would go
+./clean_dump                    # the real thing
 ```
-clean_dump            launcher for macOS / Linux
-clean_dump.cmd/.ps1   launchers for Windows
-rules/                rule data: common.toml (all), posix.toml (macOS+Linux), macos/linux/windows.toml
-cleandump/
-  platforms.py        everything OS-specific: process list, locks, links, config folders
-  rules.py            loads + validates rule files (a bad rule disables only itself)
-  guards.py           the KEEP guards (section 3)
-  selectors.py        how a rule picks entries: self, children, glob, files, vscode-obsolete
-  providers.py        code-backed rules: projects, mac-unavailable-simulators
-  scanner.py          runs rules, applies guards, sizes in parallel, filters by age/size
-  deleter.py          the only code that removes anything; re-checks every guard first
-  tui.py, term.py     interactive tree; raw keys on POSIX (termios) and Windows (msvcrt)
-  report.py, cli.py   --report / --json / rules / paths
-tests/                python3 -m unittest (run inside tests/)
-docs/screenshots/     README screenshots; docs/make_screenshots.py regenerates them
-```
+
+On Windows, run `clean_dump.cmd` (or `py -m cleandump` from the folder). Add `--projects DIR` to also
+look for build folders under `DIR`, and `--report` to print the whole list instead of opening the tree.
+
+> [!IMPORTANT]
+> Deleted items are removed permanently, not moved to the Trash. Caches rebuild themselves, but the
+> first launch of an app or the next build will be slower. Start with `--dry-run`.
+
+## Status
+
+Version 0.1.0. Used on macOS. The Linux and Windows rules pass validation and CI, but have had little
+real-world use: please run `--dry-run` or `--report` first and
+[report anything it should not list](https://github.com/sun1211/cleanup_everything/issues/new?template=wrong-item.yml).
+
+## Contents
+
+1. [Running](#1-running) · [Terminal keys](#terminal-keys) · [Screenshots](#screenshots)
+2. [How a path is judged](#2-how-a-path-is-judged)
+3. [KEEP guards](#3-keep-guards-always-win-over-any-rule)
+4. [Junk rules](#4-junk-rules)
+5. [Project artifact rules](#5-project-artifact-rules-projects-in-rulescommontoml)
+6. [Writing rules](#6-writing-rules) · [Adding a platform](#adding-a-platform)
+7. [Safety summary](#7-safety-summary)
+8. [Project layout](#project-layout) · [Testing](#testing) · [Contributing](#contributing) · [License](#license)
 
 ---
 
@@ -66,9 +106,10 @@ clean_dump paths           where config, user rules, whitelist and the log live
 
 ### Screenshots
 
-Taken from a real scan of this Mac (`--projects ~/data`). Regenerate them with
-`python3 docs/make_screenshots.py --projects DIR`: it drives the screen with scripted keys and
-gives it a deleter that refuses to run, so taking screenshots never removes anything.
+Taken on a demo home folder with sample sizes, so they show nobody's real files. Regenerate them with
+`python3 docs/make_screenshots.py` (`--real` scans your own machine instead). The script drives the
+screen with scripted keys and gives it a deleter that refuses to run, so taking screenshots never
+removes anything.
 
 **After the scan:** each tier opens to its groups; small groups show their items, big ones start
 collapsed. Nothing is selected.
@@ -302,6 +343,26 @@ Existing platforms are untouched: each file and rule only applies where its `pla
 - Every action is logged (TSV) in the state folder: `clean_dump paths`.
 - Caches are deleted directly (moving a cache to the Trash frees nothing).
 
+## Project layout
+
+```
+clean_dump            launcher for macOS / Linux
+clean_dump.cmd/.ps1   launchers for Windows
+rules/                rule data: common.toml (all), posix.toml (macOS+Linux), macos/linux/windows.toml
+cleandump/
+  platforms.py        everything OS-specific: process list, locks, links, config folders
+  rules.py            loads + validates rule files (a bad rule disables only itself)
+  guards.py           the KEEP guards (section 3)
+  selectors.py        how a rule picks entries: self, children, glob, files, vscode-obsolete
+  providers.py        code-backed rules: projects, mac-unavailable-simulators
+  scanner.py          runs rules, applies guards, sizes in parallel, filters by age/size
+  deleter.py          the only code that removes anything; re-checks every guard first
+  tui.py, term.py     interactive tree; raw keys on POSIX (termios) and Windows (msvcrt)
+  report.py, cli.py   --report / --json / rules / paths
+tests/                python3 -m unittest (run inside tests/)
+docs/screenshots/     README screenshots; docs/make_screenshots.py regenerates them
+```
+
 ## Testing
 
 ```
@@ -312,6 +373,18 @@ The tests build fake home folders in the temp folder (set `CLEAN_DUMP_KEEP_FIXTU
 UI tests drive the tree with scripted keys and a recording fake deleter; deleter tests only run
 dry-run and refusal paths. No test removes a real file.
 
-## License note
+## Contributing
 
-The rule lists were derived from Mole (GPL-3.0). If you publish this, GPL-3.0 is the safe choice.
+Reports of anything clean_dump lists that is not junk are the most valuable contribution; new rules
+for Linux and Windows come next. See [CONTRIBUTING.md](CONTRIBUTING.md), and
+[SECURITY.md](SECURITY.md) for private reports. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Credits
+
+The rule lists and several guards are distilled from [Mole](https://github.com/tw93/Mole) by tw93
+(GPL-3.0), from its macOS, `linux` and `windows` branches. clean_dump is an independent Python
+implementation; it is not affiliated with or endorsed by Mole.
+
+## License
+
+[GPL-3.0](LICENSE). Because the rules derive from Mole, which is GPL-3.0, clean_dump is GPL-3.0 too.
